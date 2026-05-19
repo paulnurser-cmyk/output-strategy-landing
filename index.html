@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Output Strategy — Practical management guides for busy teams</title>
+  <meta name="description" content="E-books and infographics that turn gnarly management problems into clear, actionable plans. Free for your first 5 documents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-navy: #1B2B4B;
+      --color-coral: #E8614A;
+      --color-bg: #FAF9F7;
+      --color-text: #1B2B4B;
+      --color-text-muted: #6B7280;
+      --color-border: #E5E3DF;
+      --color-white: #FFFFFF;
+      --font-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-card: 10px;
+      --shadow-card: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.12);
+      --transition: 0.15s ease;
+      --max-width: 1100px;
+    }
+
+    body {
+      font-family: var(--font-base);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-coral);
+      margin-bottom: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-family: var(--font-base);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      line-height: 1;
+    }
+
+    .btn-primary {
+      background: var(--color-coral);
+      color: var(--color-white);
+    }
+    .btn-primary:hover { background: #D4503A; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-navy);
+      border: 2px solid var(--color-navy);
+    }
+    .btn-secondary:hover {
+      background: var(--color-navy);
+      color: var(--color-white);
+    }
+
+    .btn-ghost-light {
+      background: transparent;
+      color: var(--color-white);
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .btn-ghost-light:hover { border-color: var(--color-white); }
+
+    .card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .card:hover {
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--color-navy);
+    }
+    .nav-logo-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--color-coral);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--color-navy); }
+    .nav-links .btn { margin-left: 0.5rem; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      padding: 6rem 1.5rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(232,97,74,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 700px;
+      margin: 0 auto 1.25rem;
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--color-text-muted);
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      line-height: 1.65;
+    }
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .hero-anchor {
+      font-size: 0.95rem;
+      color: var(--color-navy);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .hero-anchor:hover { color: var(--color-coral); }
+    .hero-nudge {
+      margin-top: 1.75rem;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ── Problem ── */
+    #problem {
+      padding: 5rem 1.5rem;
+      background: var(--color-bg);
+      text-align: center;
+    }
+    #problem .section-head {
+      max-width: 620px;
+      margin: 0 auto 1rem;
+    }
+    #problem h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    #problem .intro {
+      color: var(--color-text-muted);
+      max-width: 600px;
+      font-size: 1.05rem;
+      margin: 0 auto;
+    }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .problem-card {
+      padding: 1.75rem;
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(232,97,74,0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    .problem-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .problem-card p {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+
+    /* ── How it works ── */
+    #how-it-works {
+      padding: 5rem 1.5rem;
+      background: var(--color-navy);
+      color: var(--color-white);
+    }
+    #how-it-works .section-label { color: var(--color-coral); }
+    #how-it-works h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 3rem;
+      max-width: 500px;
+    }
+    .steps {
+      display: flex;
+      gap: 3rem;
+    }
+    .step { flex: 1; }
+    .step-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(232,97,74,0.35);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+    .step h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--color-white);
+    }
+    .step p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.65;
+    }
+
+    /* ── Features ── */
+    #features {
+      padding: 5rem 1.5rem;
+      background: var(--color-bg);
+    }
+    #features h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 3rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .mock-doc {
+      max-width: 300px;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(27,43,75,0.12);
+    }
+    .mock-doc-header {
+      height: 44px;
+      background: var(--color-coral);
+    }
+    .mock-doc-body {
+      background: var(--color-white);
+      padding: 1.25rem 1.25rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .mock-line {
+      height: 9px;
+      background: var(--color-border);
+      border-radius: 4px;
+    }
+    .mock-line.short { width: 50%; }
+    .mock-line.medium { width: 72%; }
+    .mock-line.long { width: 90%; }
+    .mock-line.gap { margin-top: 0.5rem; }
+    .mock-tag {
+      height: 22px;
+      width: 80px;
+      background: rgba(232,97,74,0.15);
+      border-radius: 4px;
+      margin-bottom: 0.25rem;
+    }
+    .features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .features-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .features-list li::before {
+      content: '✓';
+      color: var(--color-coral);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* ── Pricing ── */
+    #pricing {
+      padding: 5rem 1.5rem;
+      background: var(--color-white);
+      text-align: center;
+    }
+    #pricing h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+    #pricing .pricing-sub {
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 720px;
+      margin: 0 auto;
+      gap: 1.5rem;
+    }
+    .pricing-card {
+      padding: 2rem;
+      text-align: left;
+      position: relative;
+    }
+    .pricing-card.featured {
+      border: 2px solid var(--color-coral);
+    }
+    .popular-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--color-coral);
+      color: var(--color-white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 0 var(--radius-card) 0 6px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .plan-name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .plan-price {
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .plan-price.coral { color: var(--color-coral); }
+    .plan-period {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .plan-note {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+    }
+    .pricing-divider {
+      border: none;
+      border-top: 1px solid var(--color-border);
+      margin: 1.25rem 0;
+    }
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+    .pricing-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--color-text);
+    }
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--color-coral);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .pricing-card .btn { width: 100%; text-align: center; }
+    .pricing-reassurance {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ── Testimonials ── */
+    #testimonials {
+      padding: 5rem 1.5rem;
+      background: var(--color-bg);
+    }
+    #testimonials h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 2.5rem;
+      max-width: 560px;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      padding: 1.75rem;
+    }
+    .quote-mark {
+      display: block;
+      font-size: 3.5rem;
+      line-height: 0.6;
+      color: var(--color-coral);
+      margin-bottom: 1rem;
+      font-family: Georgia, serif;
+    }
+    blockquote p {
+      font-size: 0.97rem;
+      line-height: 1.7;
+      color: var(--color-text);
+    }
+    .quote-author {
+      margin-top: 1.25rem;
+    }
+    .quote-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .quote-role {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* ── CTA ── */
+    #cta {
+      padding: 6rem 1.5rem;
+      background: var(--color-navy);
+      color: var(--color-white);
+      text-align: center;
+    }
+    #cta h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    #cta p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.65;
+    }
+    .cta-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--color-navy);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 2rem 1.5rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-copy {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.8); }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 4rem 1.5rem; }
+      .hero h1 { font-size: 2rem; }
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .steps { flex-direction: column; gap: 2rem; }
+      .features-grid { grid-template-columns: 1fr; }
+      .mock-doc { order: 1; margin: 0 auto; }
+      .features-list { order: -1; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .cta-buttons { flex-direction: column; align-items: center; }
+      .footer-inner { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">
+        Output Strategy
+        <span class="nav-logo-dot"></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">About</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#cta" class="btn btn-primary">Get started free</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-gradient"></div>
+    <div class="container hero-inner">
+      <span class="section-label">Strategy resources</span>
+      <h1>Stop winging the hard decisions.</h1>
+      <p class="hero-sub">Output Strategy turns gnarly management problems into clear, practical guides — built for managers running real teams, not consultants billing by the hour.</p>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn btn-primary">Get your first 5 free</a>
+        <a href="#how-it-works" class="hero-anchor">See how it works ↓</a>
+      </div>
+      <p class="hero-nudge">Used by managers at over 200 small businesses across the UK.</p>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section id="problem">
+    <div class="container">
+      <span class="section-label">Sound familiar?</span>
+      <div class="section-head">
+        <h2>You're good at your job. Strategy wasn't in the job description.</h2>
+      </div>
+      <p class="intro">Most managers learn on the job — which is fine until you're facing a restructure, a pricing decision, or a team that's quietly disengaged. You don't need an MBA. You need the right framework, explained plainly, right now.</p>
+      <div class="problem-grid">
+        <div class="card problem-card">
+          <div class="card-icon">⏱</div>
+          <h3>You're firefighting, not leading.</h3>
+          <p>Every week looks the same: urgent things crowd out important things, and the strategic work keeps sliding.</p>
+        </div>
+        <div class="card problem-card">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="9" stroke="#E8614A" stroke-width="1.5"/>
+              <text x="10" y="15" text-anchor="middle" fill="#E8614A" font-size="12" font-weight="700" font-family="Inter,sans-serif">?</text>
+            </svg>
+          </div>
+          <h3>You know something's wrong, but can't name it.</h3>
+          <p>The team's not quite right. Growth has stalled. You have a hunch — but turning that hunch into a plan feels like guesswork.</p>
+        </div>
+        <div class="card problem-card">
+          <div class="card-icon">📚</div>
+          <h3>Business books don't help much.</h3>
+          <p>They're either 300 pages of theory padded to feel important, or so vague they could apply to anything. You need something specific.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how-it-works">
+    <div class="container">
+      <span class="section-label">How it works</span>
+      <h2>From problem to plan in three steps.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Pick your problem.</h3>
+          <p>Browse the library by topic — pricing strategy, team performance, decision-making, operational efficiency, and more. Find the issue that's actually on your desk right now.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>Get the guide.</h3>
+          <p>Each document combines a detailed e-book with a one-page infographic. Read the full context or go straight to the visual. Use whatever fits your morning.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Apply it this week.</h3>
+          <p>Every guide ends with a short action checklist — specific things you can do in the next five working days. No six-month transformation programmes. Just useful next steps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="container">
+      <span class="section-label">What you get</span>
+      <h2>Built for people with 20 minutes, not 20 hours.</h2>
+      <div class="features-grid">
+        <div class="mock-doc card">
+          <div class="mock-doc-header"></div>
+          <div class="mock-doc-body">
+            <div class="mock-tag"></div>
+            <div class="mock-line long"></div>
+            <div class="mock-line medium"></div>
+            <div class="mock-line long"></div>
+            <div class="mock-line short gap"></div>
+            <div class="mock-line long"></div>
+            <div class="mock-line long"></div>
+            <div class="mock-line medium"></div>
+            <div class="mock-line long gap"></div>
+            <div class="mock-line medium"></div>
+            <div class="mock-line long"></div>
+            <div class="mock-line short"></div>
+          </div>
+        </div>
+        <ul class="features-list">
+          <li>E-book + infographic in every document — use whichever format fits your head.</li>
+          <li>Plain English. No MBA jargon, no six-syllable words where two will do.</li>
+          <li>Grounded in real frameworks — Porter, Lencioni, OKRs — explained like a smart colleague, not a textbook.</li>
+          <li>Actionable checklists at the end of every guide.</li>
+          <li>New documents added monthly. Request topics directly.</li>
+          <li>Works on any device. Download as PDF or read in-browser.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <span class="section-label">Pricing</span>
+      <h2>Honest pricing. No annual trap.</h2>
+      <p class="pricing-sub">Start free. Pay only when you need more — and only for what you use.</p>
+      <div class="pricing-grid">
+        <div class="card pricing-card">
+          <p class="plan-name">Free</p>
+          <p class="plan-price">£0</p>
+          <p class="plan-period">for your 1st five documents</p>
+          <hr class="pricing-divider">
+          <ul class="pricing-features">
+            <li>Up to 5 documents</li>
+            <li>Full e-book + infographic</li>
+            <li>PDF download</li>
+            <li>No card required</li>
+          </ul>
+          <a href="#" class="btn btn-secondary">Start for free</a>
+        </div>
+        <div class="card pricing-card featured">
+          <span class="popular-badge">Most popular</span>
+          <p class="plan-name">Pay as you go</p>
+          <p class="plan-price coral">£10</p>
+          <p class="plan-period">per month</p>
+          <p class="plan-note">Cancel anytime. No minimums.</p>
+          <hr class="pricing-divider">
+          <ul class="pricing-features">
+            <li>Unlimited documents</li>
+            <li>Full e-book + infographic</li>
+            <li>PDF download</li>
+            <li>New monthly releases</li>
+            <li>Topic request priority</li>
+          </ul>
+          <a href="#" class="btn btn-primary">Get started free</a>
+        </div>
+      </div>
+      <p class="pricing-reassurance">Your first 5 documents are always free. No credit card needed to get started.</p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="container">
+      <span class="section-label">What managers say</span>
+      <h2>Turns out there's a name for what you're dealing with.</h2>
+      <div class="testimonials-grid">
+        <div class="card testimonial-card">
+          <blockquote>
+            <span class="quote-mark">"</span>
+            <p>I'd been struggling with why our product decisions felt so random. The guide on strategic prioritisation gave me a framework I actually used in our next planning session — same week.</p>
+            <div class="quote-author">
+              <p class="quote-name">Sarah Okonkwo</p>
+              <p class="quote-role">Head of Operations, 18-person SaaS company</p>
+            </div>
+          </blockquote>
+        </div>
+        <div class="card testimonial-card">
+          <blockquote>
+            <span class="quote-mark">"</span>
+            <p>I'm not a strategy person. I'm an engineer who ended up running a team. Output Strategy is the first resource that's felt like it was written for someone like me.</p>
+            <div class="quote-author">
+              <p class="quote-name">James Whitfield</p>
+              <p class="quote-role">Engineering Manager, remote-first consultancy</p>
+            </div>
+          </blockquote>
+        </div>
+        <div class="card testimonial-card">
+          <blockquote>
+            <span class="quote-mark">"</span>
+            <p>Decent, practical, and it didn't make me feel stupid for not already knowing this stuff. We used the team performance guide to completely rethink how we run one-to-ones.</p>
+            <div class="quote-author">
+              <p class="quote-name">Priya Mehta</p>
+              <p class="quote-role">Director, boutique marketing agency</p>
+            </div>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="container">
+      <h2>Your next good decision starts here.</h2>
+      <p>Five free documents. No card required. Just practical strategy for the problems sitting on your desk right now.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn btn-primary">Get your first 5 free</a>
+        <a href="#features" class="btn btn-ghost-light">See all topics</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-copy">© 2026 Output Strategy</span>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
